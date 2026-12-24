@@ -544,6 +544,6 @@ tl.atomic_add(counter_ptr + offsets, values, sem="relaxed", scope="gpu")
 
 ---
 
-实测与复核：2026-10-15，`baai-v150-temp / sc-flagtree36`，物理 GPU 2。计算与 copy 探针使用无 profiler CUDA Graph，7 组样本；每组分别包含 10 次 GEMM 或 5 次 copy。新增 44 项功能配置主要核对 lowering 与正确性，没有据此发布峰值算力或新的加速比。特殊函数的计数来自独立 ixKN Instruction 采集。探针代码、运行输出、LLIR、汇编和计数器原始结果保存在 [v150-hardware](../../../control-workspaces/v150-hardware/)。Warp 通信、shared 冲突和历史资源压力的补充依据为 [原知识库](./天数V150_知识库.md)。
+实测与复核：2026-10-15，`baai-v150-temp / sc-flagtree36`，物理 GPU 2。计算与 copy 探针使用无 profiler CUDA Graph，7 组样本；每组分别包含 10 次 GEMM 或 5 次 copy。新增 44 项功能配置主要核对 lowering 与正确性，没有据此发布峰值算力或新的加速比。特殊函数的计数来自独立 ixKN Instruction 采集。探针代码、运行输出、LLIR、汇编和计数器原始结果保存在 `control-workspaces/v150-hardware/` (external archive)。Warp 通信、shared 冲突和历史资源压力的补充依据为 [原知识库](./v150-knowledge.md)。
 
 实现入口可查 [FlagTree Iluvatar 后端](https://github.com/flagos-ai/FlagTree/tree/main/third_party/iluvatar)，SME 搬运实现可查 [MemoryOpToLLVM.cpp](https://github.com/flagos-ai/FlagTree/blob/main/third_party/iluvatar/lib/Conversion/TritonGPUToLLVM/MemoryOpToLLVM.cpp)。本文以目标安装版本的实际产物为准。

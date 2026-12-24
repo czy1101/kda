@@ -27,3 +27,37 @@ After a targeted change, inspect the exact candidate specialization and compare 
 Treat these as separate outcomes: an experiment can be archived for later work; a correct candidate can be explicitly retained despite disclosed regressions; only a candidate satisfying the current task contract can become KDA `best`. If the user changes the acceptance policy, record the new criterion, affected shapes, and decision in the task workspace before evaluating a new promotion. Never relabel an old strict-contract failure as a strict-contract pass. Preserve the earlier result and append the later decision with its evidence. Do not replace a newer, better deployed implementation with an older retained intermediate version merely to mark the latter as accepted.
 
 When eliminating an intermediate kernel, write the before-and-after dataflow in terms of actual tensors and kernels. Measure the removed kernel, its consumer before and after fusion, and the full operator. Check whether the fused consumer repeats work, changes precision or accumulation order, increases register/shared-memory use, or reduces grid parallelism. A saved launch or global-memory round trip is a hypothesis for a net gain, not the gain itself. Keep a fallback path for unsupported device features and verify the path on the intended runtime.
+
+## Separating submission cost from device work on PPU
+
+For short chains, time a warmed public call and a replay of the same work on
+the same stream. Check outputs after replay. When capturing several calls,
+divide by the number of calls in the graph. Time the producer and consumer
+separately, then confirm launch order with a trace. Compare both small and
+deep grids. A large eager-to-replay gap on a small grid justifies investigating
+dispatch and allocation. If the gap disappears on a deep grid, concentrate on
+its expensive kernel. The difference includes capture, memory reuse and queue
+effects and does not measure a pure Python cost. Keep the official timer intact.
+
+Where dispatch dominates, isolate redundant host-side work while preserving
+the normal Triton JIT launch path. Verify that each call uses the current
+inputs, scale and stream. Keep the general path for unsupported options,
+layouts and backward state. Check that dispatch changes leave device work
+unchanged before attributing a timing difference to submission overhead.
+
+For a serial scan over a strided axis, partition independent contiguous
+channels into narrower groups to expose more programs. Carry tile totals in
+the required accumulation dtype. Verify tail masking, batch boundaries, long
+horizons and cancellation against a higher-precision reference. Check the
+compiled scan layout, shared exchanges, registers and graph time together.
+A narrower group can lose vectorization. Reducing warps can also increase the
+per-thread scan chain enough to erase the gain. Compare group width and row
+coverage with the same consumer, including small and deep grids.
+
+A TLE import or an available async-load API says little about the supported
+payload widths. An observed PPU0010 lowering for typed AIU loads asserted
+that only 8- and 16-bit elements were supported. Test each operand separately,
+preserving physical pitch. Keep wider operands on the ordinary path when
+needed, and verify actual AIU instructions, waits, correctness and elapsed
+time. This restriction belongs to that compiler path and does not establish
+an ISA-wide limit.

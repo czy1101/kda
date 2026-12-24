@@ -1,8 +1,10 @@
 # Kernel Design Agents
 
-Kernel Design Agents (KDA) is an agent-centric workflow for using coding agents to research, implement, verify, and iterate on performance-sensitive CUDA kernel tasks.
+Kernel Design Agents (KDA) is an agent-centric workflow for using coding agents to research, implement, verify, and iterate on performance-sensitive GPU kernel tasks across CUDA, MUSA, PPU and CoreX.
 
 This repository documents an early research prototype and remains under active development. Community feedback and contributions are welcome. If you are interested in HAN Lab Mafia's solutions ranking #1–3 on tracks at the MLSys Kernel Contest, see [mit-han-lab/mlsys2026-flashinfer-contest](https://github.com/mit-han-lab/mlsys2026-flashinfer-contest) for performance evaluation and reproduction.
+
+Start with the [skill directory](skills/README.md) to select a backend, profiling tools and reporting workflow.
 
 ## Contents
 
@@ -25,6 +27,9 @@ This repository documents an early research prototype and remains under active d
 | `docs/evidence-format.md` | Canonical benchmark and candidate ledger format. |
 | `docs/backend-extensions.md` | How to add a chip backend without growing prompts. |
 | `backends/` | Backend/architecture matching and stage-specific skill routing. |
+| [T-Head ZW810E](skills/ppu-kernel-optimizer/SKILL.md) | [PPU profile](backends/thead-zw810e.yaml), [hardware notes](skills/ppu-kernel-optimizer/references/zw810e-knowledge.md) and PPU diagnostics. |
+| [Moore Threads MTT S5000](skills/musa-kernel-optimizer/SKILL.md) | [MUSA profile](backends/mthreads-s5000.yaml), [hardware notes](skills/musa-kernel-optimizer/references/s5000.md) and native MUSA adapter. |
+| [TLE backend notes](skills/tle-optimization/references/tle-backends.md) | Shared background for T-Head and Moore Threads. Task-local TLE assessment still applies. |
 | `templates/task.yaml` | Fill-in task contract. |
 | `templates/operator-workspace/` | Files to drop into an operator repository. |
 | `scripts/kernelpilot.py` | Minimal task validator, environment-aware command runner, and Codex driver. |
@@ -85,6 +90,8 @@ ln -sfn "$(pwd)/skills/tle-optimization" ~/.codex/skills/tle-optimization
 ln -sfn "$(pwd)/skills/iluvatar-v150-optimization" ~/.codex/skills/iluvatar-v150-optimization
 ln -sfn "$(pwd)/skills/iluvatar-ixkn-analysis" ~/.codex/skills/iluvatar-ixkn-analysis
 ln -sfn "$(pwd)/skills/ppu-kernel-optimizer" ~/.codex/skills/ppu-kernel-optimizer
+ln -sfn "$(pwd)/skills/musa-kernel-optimizer" ~/.codex/skills/musa-kernel-optimizer
+ln -sfn "$(pwd)/skills/operator-optimization-report" ~/.codex/skills/operator-optimization-report
 ```
 
 Skills are user-level: they become available to every Codex session, not only to

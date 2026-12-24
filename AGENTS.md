@@ -2,6 +2,10 @@
 
 This repository defines a reusable workflow for GPU kernel optimization.
 
+Use this checkout as the source of truth for skill edits and optimization work.
+Start with the [skill directory](skills/README.md) and the matching backend
+profile. Use archived runs as historical evidence only.
+
 ## Core principles
 
 1. Correctness has priority over performance.

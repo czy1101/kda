@@ -63,9 +63,6 @@ def summarize(samples):
 
 
 def kernelpilot():
-    import sys
-    root = Path(__file__).resolve().parents[3]
-    sys.path.insert(0, str(root / "scripts"))
     import kernelpilot as kp
     return kp
 

@@ -5,7 +5,10 @@ import os
 import platform
 import shutil
 import sys
-from common import cli, now, positive, run, write_json
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+from kda_evidence.common import cli, now, positive, run, write_json
 
 MODULE_PROBE = r'''
 import importlib, importlib.metadata, json, sys

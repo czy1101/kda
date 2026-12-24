@@ -1,8 +1,8 @@
 # V150 native paths and selection boundaries
 
 These are optimization decisions distilled from the maintained
-[hardware reference](../../Iluvatar/天数V150_硬件特性与计算搬运单元.md) and
-[knowledge base](../../Iluvatar/天数V150_知识库.md), measured on BI-V150 OAM /
+[hardware reference](v150-hardware.md) and
+[knowledge base](v150-knowledge.md), measured on BI-V150 OAM /
 ivcore11 with CoreX/Driver 4.4.0, PyTorch 2.7.1, Triton 3.6.0, as of
 2026-10-15. Recheck the live environment; do not extend results to other chips,
 compiler versions, shapes, masks, or numerical ranges without evidence.

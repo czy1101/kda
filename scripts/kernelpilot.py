@@ -600,13 +600,14 @@ def select_analysis_strategy(
 
     verified = {t.get("id") for t in (discovery or {}).get("tools", [])
                 if t.get("functional_status") == "verified"}
-    analysis_level = (1 if selected_profiler == "acu" and "acu" in verified else
-                      2 if selected_profiler == "asys" and "asys" in verified else 3)
+    levels = {"kernel-profiler": 1, "timeline-profiler": 2}
+    analysis_level = (levels.get((selected_spec or {}).get("kind"), 3)
+                      if selected_profiler in verified else 3)
     return {
         "backend_profile": profile.get("id"),
         "environment_fingerprint": (discovery or {}).get("environment_fingerprint"),
         "route": route,
-        "analysis_level": analysis_level if profile.get("id") == "thead-zw810e" else None,
+        "analysis_level": analysis_level if profile.get("id") in ("thead-zw810e", "mthreads-s5000") else None,
         "tool_discovery_policy": discovery_policy,
         "tool_discovery_status": (discovery or {}).get("status", "not_run"),
         "discovery_required": discovery_pending,
@@ -831,9 +832,10 @@ def run_contract_command(
                 discovery = load_analysis_capabilities(workspace, task) or {}
                 tool = discovery.get("selected")
         discovery = load_analysis_capabilities(workspace, task)
-        if (_backend_profile(task) or {}).get("id") == "thead-zw810e":
-            if not discovery or tool not in ("acu", "asys"):
-                raise ContractError("PPU capture requires a discovered acu/asys tool")
+        profile = _backend_profile(task) or {}
+        if profile.get("id") in ("thead-zw810e", "mthreads-s5000"):
+            if not discovery or tool not in profile["capabilities"]["profilers"]:
+                raise ContractError(f"{profile['id']} capture requires a discovered profiler")
         if tool and discovery:
             matched = next((t for t in discovery.get("tools", []) if t["id"] == tool), None)
             if matched is None or not matched.get("available"):

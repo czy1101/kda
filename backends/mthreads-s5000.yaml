@@ -1,0 +1,52 @@
+version: 1
+id: mthreads-s5000
+match:
+  backend: musa
+  arches: [mp_31, mp31]
+  devices: ["MTT S5000", MTT-S5000, S5000]
+  languages: [triton]
+skills:
+  always: [skills/musa-kernel-optimizer]
+  when_discovering: [skills/backend-profiler-discovery]
+  when_profiling: [skills/musa-kernel-optimizer]
+analysis_tools:
+  - id: mcu
+    kind: kernel-profiler
+    priority: 100
+    probe: test "$(uname -s)" = Linux && command -v mcu >/dev/null 2>&1
+    version_command: mcu --version
+    capabilities: [kernel_counters]
+  - id: msys
+    kind: timeline-profiler
+    priority: 80
+    probe: test "$(uname -s)" = Linux && command -v msys >/dev/null 2>&1
+    version_command: msys --version
+    capabilities: [timeline]
+  - id: torch-musa
+    kind: timeline-profiler
+    priority: 70
+    probe: >-
+      python -B -c "import importlib.util as u, sys; sys.exit(0 if sys.platform.startswith('linux') and all(u.find_spec(m) for m in ('torch', 'torch_musa')) else 1)"
+    capabilities: [timeline, structured_export]
+  - id: mcc
+    kind: compiler-tool
+    priority: 10
+    probe: test "$(uname -s)" = Linux && command -v mcc >/dev/null 2>&1
+    version_command: mcc --version
+    capabilities: [compilation]
+capabilities:
+  profilers: [mcu, msys, torch-musa]
+  structured_profile_export: false
+  reference_profile_comparison: false
+  ai_profile_fallback: true
+  low_level_artifacts: [triton-ir, llvm-ir, mubin]
+extensions:
+  tle:
+    status: experimental
+    required: false
+    skill: skills/tle-optimization
+    project_marker: tle-wiki
+    reason: Require the task-local Wiki and an API probe on the installed MThreads backend.
+notes:
+  - POSIX discovery only. Verify report conversion with the contracted exporter.
+  - Confirm the active device and Triton target before attributing measurements to S5000.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "MTT S5000 MUSA Optimizer"
+  short_description: "Profile and optimize Triton kernels on MTT S5000"
+  default_prompt: "Use $musa-kernel-optimizer to diagnose an MTT S5000 bottleneck and validate a targeted optimization."

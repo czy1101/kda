@@ -32,8 +32,8 @@ unrelated features. Use measured bottlenecks to choose among viable mechanisms.
 
 Read [native-paths.md](references/native-paths.md) for trigger conditions and
 known failures relevant to the operation. The maintained detailed sources are
-[the hardware reference](../Iluvatar/天数V150_硬件特性与计算搬运单元.md) and
-[the knowledge base](../Iluvatar/天数V150_知识库.md); search the cited topic instead
+[the hardware reference](references/v150-hardware.md) and
+[the knowledge base](references/v150-knowledge.md); search the cited topic instead
 of loading all historical operator experiments.
 
 ## Make the trigger a falsifiable hypothesis

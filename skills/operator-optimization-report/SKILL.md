@@ -1,6 +1,6 @@
 ---
 name: operator-optimization-report
-description: Write or revise an operator optimization report with complete benchmark comparisons and attributable code and profiler evidence. Use for final reports and summaries of retained optimization methods, including cumulative step comparisons; do not treat report writing alone as authorization for new GPU experiments.
+description: Write or revise operator optimization reports, cumulative ablations and benchmark-backed pull request descriptions. Use for retained-method summaries, pre-PR review and delivery of operator changes. Drafting alone does not authorize GPU runs or publication.
 ---
 
 # Operator optimization reports
@@ -9,6 +9,10 @@ Read the task contract, the user's requested deliverable, and the recorded
 commands and source versions before writing. Use the user's reporting language.
 Repository instructions are maintained in English; they do not force an English
 user deliverable.
+
+For PR review, drafting or submission, read the [pull request guide](references/pull-request.md).
+Use its compact final-result table for PRs. The detailed cumulative evidence
+requirements below apply to the technical report.
 
 ## Report scope and delivery
 
@@ -37,6 +41,28 @@ user deliverable.
   technical terms; do not invent labels for ordinary implementation choices.
 
 ## Complete benchmark evidence for each method
+
+Freeze the timer before version zero. If the timer changes, remeasure all
+versions in the comparison. Keep independent switch-off ablations separate
+from cumulative additions. Group inseparable changes and attribute the
+measurement to the group. Do not count baseline features as contributions.
+
+For a cumulative delivery, use one stable row key per input across the
+baseline, **every step** and the final summary. Include the full formal matrix
+and all agreed extension shapes, including unchanged and slower paths.
+Show the input dimensions inline or define short IDs in the same document.
+Place this table immediately after each mechanism:
+
+| Shape | Previous latency (unit) | Current latency (unit) | Time saved (%) | Step speedup | Cumulative speedup |
+|---|---:|---:|---:|---:|---:|
+
+Give the final table original and final latency, dispersion and cumulative
+speedup for every row. Show optional modes separately with the actual setting
+chosen per shape. Keep them out of the fixed-mode aggregate. Check the expected
+shape-by-version product, unique keys, matching adjacent cells and recomputed
+ratios using unrounded timings. Explain missing cells and never interpolate.
+When a self-contained deliverable is requested, omit external file references,
+paths and evidence indexes. Include the useful evidence directly.
 
 For a retained-method report, make the comparator explicit for every method.
 When the user requests cumulative comparisons, build the following sequence:

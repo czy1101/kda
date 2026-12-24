@@ -17,13 +17,13 @@ SCRIPTS = ROOT / "skills/ppu-kernel-optimizer/scripts"
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(ROOT / "scripts"))
 import kernelpilot as kp
-from common import summarize, write_json
-from benchmark_kernel import measure
-from collect_compiler_artifacts import collect
-from analyze_compiler_artifacts import analyze, source_analysis
-from compare_experiments import compare
+from kda_evidence.common import summarize, write_json
+from kda_evidence.benchmark_kernel import measure
+from kda_evidence.collect_compiler_artifacts import collect
+from kda_evidence.analyze_compiler_artifacts import analyze, source_analysis
+from kda_evidence.compare_experiments import compare
 from generate_report import report
-from probe_capabilities import validate_export, verify
+from kda_evidence.probe_capabilities import validate_export, verify
 
 
 def task():

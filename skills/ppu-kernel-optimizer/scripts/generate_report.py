@@ -3,7 +3,10 @@ import argparse
 import csv
 import json
 from pathlib import Path
-from common import cli, read_json
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+from kda_evidence.common import cli, read_json
 
 
 def report(workspace, facts):

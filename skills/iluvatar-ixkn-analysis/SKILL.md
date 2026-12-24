@@ -9,7 +9,7 @@ Use the selected backend's live tool-discovery record and the task's configured
 profile command. The tool is `ixkn-cli` (ixKN, IXplorer Kernel Analyzer). A tool
 declaration or executable probe is not proof that capture and export will work.
 Read the knowledge base's “8. 编译管线与 IR”, “9.6 ixKN CLI”, and the relevant
-[hardware topic](../Iluvatar/天数V150_硬件特性与计算搬运单元.md) when needed.
+[hardware topic](../iluvatar-v150-optimization/references/v150-hardware.md) when needed.
 
 ## Attribute low-level artifacts to the candidate
 

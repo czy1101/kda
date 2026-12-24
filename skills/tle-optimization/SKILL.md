@@ -5,6 +5,10 @@ description: Use project-documented TLE primitives for a kernel optimization onl
 
 # TLE optimization
 
+Use the [cross-backend notes](references/tle-backends.md) for terminology
+and candidate ideas (section 5 for T-Head, 6 for Moore Threads). This snapshot
+does not satisfy the task-local Wiki or API checks below.
+
 Load this skill only when `analysis.extensions.tle` is `auto` or `required` and
 `runs/tle-assessment.json` confirms both the operator project's configured
 `tle-wiki` directory and the documented API probe succeeded in the contracted
